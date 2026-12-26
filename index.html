@@ -745,7 +745,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + max(env(safe-
         <div class="sample-actions">
           <button class="btn btn-coral" id="btnDownload" type="button">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
-            Baixar amostra (.txt)
+            Baixar amostra em PDF
           </button>
           <button class="btn btn-ghost" id="btnCopy" type="button">Copiar roteiro</button>
           <span class="hint" id="sampleHint"></span>
@@ -1116,13 +1116,11 @@ function showToast(msg){
 var sampleTaken=false;
 document.getElementById('btnDownload').addEventListener('click',function(){
   sampleTaken=true;
-  var blob=new Blob([sampleText()],{type:"text/plain;charset=utf-8"});
   var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download="treino-obmep-30-dias-amostra-nivel-"+nivel+"-"+tempo+"min.txt";
+  a.href="amostra-3-dias.pdf";
+  a.download="treino-obmep-30-dias-amostra-3-dias.pdf";
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
-  showToast("Amostra do "+NIVEIS[nivel].nome+" baixada. Bom treino!");
+  showToast("Amostra em PDF baixada. Bom treino!");
 });
 document.getElementById('btnCopy').addEventListener('click',function(){
   var txt=sampleText();
